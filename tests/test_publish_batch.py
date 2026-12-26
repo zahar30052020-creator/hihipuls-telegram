@@ -12,7 +12,7 @@ class EditorialQueueTests(unittest.TestCase):
     def test_cover_is_generated_as_png(self):
         cover = publish_batch.make_cover("ПРОВЕРКА РАБОТЫ ОБЛОЖКИ", 1)
         self.assertEqual(cover.name, "hihipuls-01.png")
-        self.assertEqual(cover.read(8), b"\\x89PNG\\r\\n\\x1a\\n")
+        self.assertEqual(cover.read(8), bytes.fromhex("89504e470d0a1a0a"))
         cover.close()
 
 
