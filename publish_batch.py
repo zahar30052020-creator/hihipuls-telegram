@@ -20,15 +20,15 @@ ROLLOUT_START = datetime(2026, 12, 28, tzinfo=timezone.utc)
 
 def load_posts():
     source = CONTENT_FILE.read_text(encoding="utf-8")
-    sections = re.split(r"(?m)^---\\s*$", source)
+    sections = re.split(r"(?m)^---\s*$", source)
     posts = []
     for section in sections:
-        match = re.match(r"(?s)^\\s*## Пост \\d+ — [^\\n]+\\n(.*)$", section)
+        match = re.match(r"(?s)^\s*## Пост \d+ — [^\n]+\n(.*)$", section)
         if not match:
             continue
         body = match.group(1).strip()
-        body = re.sub(r"\\*\\*(.*?)\\*\\*", r"\\1", body)
-        body = re.sub(r"\\n{3,}", "\\n\\n", body).strip()
+        body = re.sub(r"\*\*(.*?)\*\*", r"\1", body)
+        body = re.sub(r"\n{3,}", "\n\n", body).strip()
         if body and not body.startswith("## Редакторская проверка"):
             posts.append(body)
     if not posts:
@@ -41,9 +41,9 @@ def load_posts():
 
 def make_cover(post, number):
     headline = next((line.strip() for line in post.splitlines() if line.strip()), "ИИ И ТЕХНОЛОГИИ")
-    headline = re.sub(r"^\\W+", "", headline)
+    headline = re.sub(r"^\W+", "", headline)
     headline = re.sub(r"[*_#]", "", headline).strip().upper()
-    headline = re.sub(r"\\s+", " ", headline)
+    headline = re.sub(r"\s+", " ", headline)
     image = Image.new("RGB", (1080, 1080))
     pixels = image.load()
     for y in range(1080):
