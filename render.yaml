@@ -1,0 +1,23 @@
+services:
+  - type: worker
+    name: hihipuls-telegram
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: POST_TIMES
+        value: "10:00,14:00,19:00"
+      - key: TIMEZONE
+        value: Europe/Moscow
+      - key: ADMIN_IDS
+        sync: false
