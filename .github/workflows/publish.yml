@@ -26,6 +26,8 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Validate editorial queue and cover generator
+        run: python -m unittest discover -s tests -v
       - name: Publish scheduled editorial post
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
