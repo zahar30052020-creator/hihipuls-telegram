@@ -1,9 +1,7 @@
 name: HihiPuls scheduled publishing
 
 on:
-  schedule:
-    # Moscow time (UTC+3): 10:00, 14:00, 19:00
-    - cron: "0 7,11,16 * * *"
+  # Автопубликация временно отключена до завершения новой редакционной настройки.
   workflow_dispatch:
 
 permissions:
