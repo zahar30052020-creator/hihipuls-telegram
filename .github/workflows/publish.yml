@@ -2,7 +2,7 @@ name: HihiPuls editorial publishing
 
 on:
   schedule:
-    # 10:00 and 18:00 Moscow time (UTC+3). Initial eight-post rollout ends automatically.
+    # 10:00 and 18:00 Moscow time (UTC+3). The 12-post rollout ends automatically.
     - cron: "0 7,15 * * *"
   workflow_dispatch:
 
