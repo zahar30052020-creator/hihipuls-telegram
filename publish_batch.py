@@ -40,14 +40,12 @@ def load_posts():
 
 def scheduled_index():
     event = os.getenv("GITHUB_EVENT_NAME", "")
-    if event == "push":
-        return 0
     now = datetime.now(timezone.utc)
     day = (now.date() - ROLLOUT_START.date()).days
     if day < 0:
         return None
     slot = 0 if now.hour < 12 else 1
-    return 1 + day * 2 + slot
+    return day * 2 + slot
 
 
 async def main():
