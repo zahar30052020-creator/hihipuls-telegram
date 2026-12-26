@@ -15,6 +15,11 @@ class EditorialQueueTests(unittest.TestCase):
         self.assertEqual(cover.read(8), bytes.fromhex("89504e470d0a1a0a"))
         cover.close()
 
+    def test_only_scheduled_events_publish(self):
+        self.assertTrue(publish_batch.should_publish("schedule"))
+        self.assertFalse(publish_batch.should_publish("workflow_dispatch"))
+        self.assertFalse(publish_batch.should_publish("push"))
+
 
 if __name__ == "__main__":
     unittest.main()
