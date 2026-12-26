@@ -1,7 +1,12 @@
-name: HihiPuls scheduled publishing
+name: HihiPuls editorial publishing
 
 on:
-  # Автопубликация временно отключена до завершения новой редакционной настройки.
+  push:
+    paths:
+      - "content/launch-batch-8-posts.md"
+  schedule:
+    # 10:00 and 18:00 Moscow time (UTC+3). Initial eight-post rollout ends automatically.
+    - cron: "0 7,15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,10 +29,9 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Publish one post
+      - name: Publish scheduled editorial post
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-4o-mini
-        run: python publish_once.py
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python publish_batch.py
